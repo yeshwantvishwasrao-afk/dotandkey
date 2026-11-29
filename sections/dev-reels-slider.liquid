@@ -1,0 +1,146 @@
+{{ 'dev-home-sections.css' | asset_url | stylesheet_tag }}
+
+<section class="dev-ys-reels color-{{ section.settings.color_scheme }}" data-dev-reels id="DevReels-{{ section.id }}">
+  <div class="page-width">
+    <div class="dev-ys-reels__heading">
+      {% if section.settings.heading != blank %}
+        <h2 class="h1">{{ section.settings.heading | escape }}</h2>
+      {% endif %}
+      {% if section.settings.subheading != blank %}
+        <div class="dev-ys-reels__subheading">{{ section.settings.subheading }}</div>
+      {% endif %}
+    </div>
+
+    <div class="dev-ys-reels__carousel">
+      <button class="dev-ys-reels__arrow dev-ys-reels__arrow--prev" type="button" data-dev-reels-prev aria-label="Scroll videos left">
+        <span aria-hidden="true">‹</span>
+      </button>
+
+      <div class="dev-ys-reels__track" data-dev-reels-track>
+        {% for block in section.blocks %}
+          <article class="dev-ys-reels__item" {{ block.shopify_attributes }}>
+            <div class="dev-ys-reels__media">
+              {% if block.settings.video != blank %}
+                {% if block.settings.cover_image != blank %}
+                  {{ block.settings.video | video_tag: image_size: '700x', poster: block.settings.cover_image | image_url: width: 700, controls: true, autoplay: false, loop: true, muted: true, playsinline: true, preload: 'none' }}
+                {% else %}
+                  {{ block.settings.video | video_tag: image_size: '700x', controls: true, autoplay: false, loop: true, muted: true, playsinline: true, preload: 'none' }}
+                {% endif %}
+              {% elsif block.settings.cover_image != blank %}
+                {% if block.settings.link != blank %}
+                  <a href="{{ block.settings.link }}" class="dev-ys-reels__image-link" aria-label="{{ block.settings.caption | default: section.settings.heading | escape }}">
+                {% endif %}
+                {{ block.settings.cover_image | image_url: width: 700 | image_tag: loading: 'lazy', widths: '240, 360, 540, 700', sizes: '(min-width: 990px) 220px, 42vw', alt: block.settings.caption | escape }}
+                {% if block.settings.link != blank %}</a>{% endif %}
+              {% else %}
+                <div class="dev-ys-reels__placeholder">{{ 'image' | placeholder_svg_tag }}</div>
+              {% endif %}
+              {% if block.settings.video != blank %}
+                <span class="dev-ys-reels__play-mark" aria-hidden="true">▶</span>
+              {% endif %}
+            </div>
+            {% if block.settings.caption != blank %}
+              <p class="dev-ys-reels__caption">{{ block.settings.caption | escape }}</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+
+      <button class="dev-ys-reels__arrow dev-ys-reels__arrow--next" type="button" data-dev-reels-next aria-label="Scroll videos right">
+        <span aria-hidden="true">›</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'dev-reels-slider.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Dev – Reels slider",
+  "tag": "section",
+  "class": "section-dev-reels-slider",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Watch It. Love It."
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>Real routines, real people, real results.</p>"
+    },
+    {
+      "type": "range",
+      "id": "cards_desktop",
+      "label": "Cards visible on desktop",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Scheme 1" },
+        { "value": "scheme-2", "label": "Scheme 2" },
+        { "value": "scheme-3", "label": "Scheme 3" },
+        { "value": "scheme-4", "label": "Scheme 4" },
+        { "value": "scheme-5", "label": "Scheme 5" }
+      ],
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    }
+  ],
+  "blocks": [
+    {
+      "type": "reel",
+      "name": "Reel / video",
+      "settings": [
+        { "type": "video", "id": "video", "label": "Shopify-hosted video" },
+        { "type": "image_picker", "id": "cover_image", "label": "Thumbnail / cover image" },
+        { "type": "text", "id": "caption", "label": "Caption" },
+        { "type": "url", "id": "link", "label": "Optional link (used for image-only cards)" }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "Dev – Reels slider",
+      "blocks": [
+        { "type": "reel" },
+        { "type": "reel" },
+        { "type": "reel" },
+        { "type": "reel" },
+        { "type": "reel" },
+        { "type": "reel" }
+      ]
+    }
+  ]
+}
+{% endschema %}

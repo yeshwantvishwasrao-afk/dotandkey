@@ -115,3 +115,96 @@
 
 
 
+
+
+/* ===== Dot & Key-inspired tabs and carousel refinements ===== */
+.dev-tabs__layout {
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.dev-tabs__buttons {
+  gap: 10px;
+}
+
+.dev-tabs__button {
+  min-height: 34px;
+  padding: 7px 20px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: #f3f3f3;
+  color: #20243a;
+  font-size: 1.25rem;
+  font-weight: 450;
+}
+
+.dev-tabs__button:hover,
+.dev-tabs__button.active {
+  border-color: #ff3f87;
+  background: #fff;
+  color: #ff3f87;
+}
+
+.dev-tabs__arrow {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ff3f87;
+  border-radius: 50%;
+  background: #fff;
+  color: #ff3f87;
+}
+
+.dev-product-slider {
+  padding: 0 28px;
+}
+
+.dev-product-slider__track {
+  gap: 14px;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+}
+
+.dev-product-slider__slide {
+  scroll-snap-align: start;
+}
+
+.dev-product-slider__arrow {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #ff3f87;
+  border-radius: 50%;
+  background: #fff;
+  color: #ff3f87;
+  transition: background .2s ease, color .2s ease;
+}
+
+.dev-product-slider__arrow:hover {
+  background: #ff3f87;
+  color: #fff;
+}
+
+.dev-tabs__panel[hidden] {
+  display: none !important;
+}
+
+@media screen and (max-width: 749px) {
+  .dev-tabs__layout {
+    margin-bottom: 14px;
+  }
+
+  .dev-tabs__button {
+    padding: 7px 13px;
+    font-size: 1.15rem;
+  }
+
+  .dev-product-slider {
+    padding: 0 18px;
+  }
+
+  .dev-product-slider__track {
+    gap: 10px;
+  }
+}

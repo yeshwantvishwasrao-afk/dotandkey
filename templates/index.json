@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "slideshow_gGfLxn": {
@@ -330,6 +321,63 @@
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "dev_reels_slider": {
+      "type": "dev-reels-slider",
+      "blocks": {
+        "reel_1": {
+          "type": "reel",
+          "settings": {
+            "caption": "Your skincare, in real life"
+          }
+        },
+        "reel_2": {
+          "type": "reel",
+          "settings": {
+            "caption": "See how it works"
+          }
+        },
+        "reel_3": {
+          "type": "reel",
+          "settings": {
+            "caption": "Loved by our community"
+          }
+        },
+        "reel_4": {
+          "type": "reel",
+          "settings": {
+            "caption": "Everyday skincare routines"
+          }
+        },
+        "reel_5": {
+          "type": "reel",
+          "settings": {
+            "caption": "Real people, real results"
+          }
+        },
+        "reel_6": {
+          "type": "reel",
+          "settings": {
+            "caption": "Find your skincare favourite"
+          }
+        }
+      },
+      "block_order": [
+        "reel_1",
+        "reel_2",
+        "reel_3",
+        "reel_4",
+        "reel_5",
+        "reel_6"
+      ],
+      "settings": {
+        "heading": "Watch It. Love It.",
+        "subheading": "<p>Real routines, real people, real results.</p>",
+        "cards_desktop": 6,
+        "color_scheme": "scheme-1",
+        "padding_top": 28,
+        "padding_bottom": 32
+      }
     }
   },
   "order": [
@@ -337,6 +385,7 @@
     "featured_collection_4UYW6G",
     "slideshow_fLcP4t",
     "featured_collection_QMezaF",
+    "dev_reels_slider",
     "collection_list_qfFz7X"
   ]
 }

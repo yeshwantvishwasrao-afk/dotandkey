@@ -229,3 +229,109 @@
 
 
 
+
+
+/* ===== Dot & Key-inspired visual refinement layer (existing Shopify data preserved) ===== */
+.dev-ys-product-card .card,
+.dev-ys-product-card .card__inner,
+.dev-ys-product-card .card__media,
+.dev-ys-product-card .card__content {
+  border-radius: 9px;
+}
+
+.dev-ys-product-card .card__media {
+  background: #fff4f7;
+}
+
+.dev-ys-product-card .card__heading,
+.dev-ys-product-card .card__heading a {
+  color: #18213a;
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.dev-ys-product-card .badge {
+  border: 0;
+  border-radius: 3px;
+  background: #fff0f5;
+  color: #ff3f87;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.dev-ys-product-card .price {
+  color: #111;
+  font-weight: 700;
+}
+
+.dev-ys-product-card .price-item--sale,
+.dev-ys-product-card .price__regular .price-item--regular {
+  color: #111;
+  font-weight: 750;
+}
+
+.dev-ys-product-card .dev-ys-size {
+  min-height: 27px;
+  padding: 4px 11px;
+  border: 1px solid #c9c9c9;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font-size: 1.1rem;
+}
+
+.dev-ys-product-card .dev-ys-size.is-active {
+  border-color: #ff3f87;
+  color: #ff3f87;
+}
+
+.dev-ys-product-card .dev-ys-pc-offer {
+  border-radius: 999px;
+  background: #fff0f5;
+  color: #f43f83;
+}
+
+.dev-ys-product-card .quick-add__submit.button {
+  min-height: 39px;
+  border: 0;
+  border-radius: 5px;
+  background: #ff3f87;
+  color: #fff;
+  font-weight: 750;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.dev-ys-product-card .quick-add__submit.button::before,
+.dev-ys-product-card .quick-add__submit.button::after {
+  box-shadow: none !important;
+}
+
+.dev-ys-product-card .quick-add__submit.button:hover {
+  background: #e72f72;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.dev-ys-product-card .card__media img {
+  transition: transform .3s ease;
+}
+
+.dev-ys-product-card:hover .card__media img {
+  transform: scale(1.025);
+}
+
+@media screen and (max-width: 749px) {
+  .dev-ys-product-card .card__heading,
+  .dev-ys-product-card .card__heading a {
+    font-size: 1.2rem;
+  }
+
+  .dev-ys-product-card .quick-add__submit.button {
+    min-height: 36px;
+    font-size: 1.05rem;
+  }
+}
